@@ -1,0 +1,40 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Build / deps (caso adicione tooling depois)
+node_modules/
+dist/build/
+.cache/
+.vercel
+.playwright-mcp/
+.firecrawl/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Ambiente local
+.env
+.env.local
+.env.*.local
+
+# Secrets (defesa em profundidade)
+*.pem
+*.key
+secrets.yaml
+secrets.yml
+ig-credentials.json
+
+# Assets gerados localmente (descomente se quiser comitar)
+# *.png

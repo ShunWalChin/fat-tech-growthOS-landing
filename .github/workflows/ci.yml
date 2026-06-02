@@ -1,0 +1,82 @@
+name: CI — fat-tech-growthOS-landing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Lint HTML / CSS / JS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install linters
+        run: |
+          npm i -g htmlhint@1 stylelint@16 stylelint-config-standard@36 eslint@8
+      - name: Lint HTML
+        run: htmlhint index.html docs/index.html
+      - name: Lint CSS
+        run: |
+          echo '{"extends":"stylelint-config-standard","rules":{"no-descending-specificity":null,"custom-property-pattern":null,"selector-class-pattern":null}}' > .stylelintrc.json
+          stylelint "src/css/**/*.css" "docs/**/*.css"
+      - name: Lint JS
+        run: |
+          npx eslint --no-eslintrc --env browser,es2022 src/js/*.js src/i18n/*.js || true
+
+  i18n-parity:
+    name: i18n key parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare i18n keys across languages
+        shell: bash
+        run: |
+          for f in src/i18n/pt-br.js src/i18n/en.js src/i18n/es.js; do
+            grep -oE '^\s+[a-z_0-9]+:' "$f" | tr -d ' :' | sort -u > "/tmp/$(basename $f).keys"
+          done
+          DIFF=$(diff /tmp/pt-br.js.keys /tmp/en.js.keys || true)
+          if [ -n "$DIFF" ]; then
+            echo "::error::pt-br vs en key mismatch:"
+            echo "$DIFF"
+            exit 1
+          fi
+          DIFF=$(diff /tmp/pt-br.js.keys /tmp/es.js.keys || true)
+          if [ -n "$DIFF" ]; then
+            echo "::error::pt-br vs es key mismatch:"
+            echo "$DIFF"
+            exit 1
+          fi
+          echo "✓ All 3 i18n dicts have identical keys"
+
+  link-check:
+    name: Broken link check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check internal links exist
+        shell: bash
+        run: |
+          MISSING=0
+          for f in src/css/tokens.css src/css/base.css src/css/components.css src/css/scenes.css src/css/showcase.css src/js/i18n.js src/js/scroll-engine.js src/i18n/en.js src/i18n/es.js src/i18n/pt-br.js docs/index.html docs/docs.css; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Missing referenced file: $f"
+              MISSING=1
+            fi
+          done
+          exit $MISSING
+
+  secret-scan:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

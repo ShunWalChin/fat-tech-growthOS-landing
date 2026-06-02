@@ -1,0 +1,97 @@
+/* ═══════════════════════════════════════════
+   tokens.css — fat-tech-growthOS Design Tokens
+   Single source of truth. Brand: FAT Tech.
+   Extraído de fattech.com.br (palette oficial).
+   Maintainer: Walfredo Figueiredo Neto / FAT Tech.
+   ═══════════════════════════════════════════ */
+
+:root {
+  /* ── Backgrounds (sistema de elevação FAT Tech) ── */
+  --bg:         #06060e;   /* preto profundo — fundo principal */
+  --bg-1:       #0a0a18;   /* fundo levemente claro */
+  --bg-2:       #0e0e22;   /* seções alternadas */
+  --bg-3:       #0f0f1e;   /* cards e boxes */
+  --bg-code:    #07070f;   /* blocos de código */
+  --bg-glass:   rgba(15, 15, 30, 0.7); /* vidro fosco */
+  --surface-elevated: #0d0d1a;
+  --surface-hot:      linear-gradient(135deg, #0a0a18 0%, #14041a 100%);
+
+  /* ── Ink (hierarquia de texto FAT Tech) ── */
+  --ink:        #e2e8f0;
+  --ink-2:      #8892a4;
+  --ink-3:      #5a6478;
+  --ink-4:      #4a5568;
+
+  /* ── Accent primário: cyan FAT Tech (substitui o violet do original) ── */
+  --vi:         #00f0ff;
+  --vi-hover:   #66f5ff;
+  --vi-active:  #00b8cc;
+  --vi-dim:     rgba(0, 240, 255, 0.08);
+  --vi-line:    rgba(0, 240, 255, 0.25);
+  --vi-glow:    rgba(0, 240, 255, 0.4);
+
+  /* ── Accents secundários FAT Tech ── */
+  --pink:       #ff2d78;
+  --pink-dim:   #cc1a58;
+  --purple:     #a855f7;
+  --purple-dim: #7c3aed;
+
+  /* ── Semantic ── */
+  --ok:         #00ff88;
+  --err:        #fca5a5;
+  --warn:       #f5c518;
+  --gold:       #f5c518;
+
+  /* ── Borders ── */
+  --line:       rgba(0, 240, 255, 0.08);
+  --line-h:     rgba(0, 240, 255, 0.25);
+  --hairline-hot: rgba(255, 45, 120, 0.18);
+
+  /* ── Typography FAT Tech ── */
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-body:    'Rajdhani', system-ui, sans-serif;
+  --font-mono:    'Share Tech Mono', ui-monospace, monospace;
+
+  --fs-mega:  clamp(4rem, 7vw + 1rem, 8rem);
+  --fs-hero:  clamp(2.75rem, 5vw + 0.5rem, 5rem);
+  --fs-h2:    clamp(1.75rem, 3vw + 0.25rem, 3rem);
+  --fs-h3:    clamp(1.25rem, 1.8vw + 0.25rem, 1.625rem);
+  --fs-body:  clamp(0.9375rem, 1vw + 0.1rem, 1.0625rem);
+  --fs-sm:    0.8125rem;
+  --fs-xs:    0.6875rem;
+
+  --lh-heading: 1.05;
+  --lh-body:    1.65;
+
+  /* ── Spacing ── */
+  --gap-section: clamp(6rem, 10vw, 10rem);
+  --gap-block:   clamp(2.5rem, 4vw, 4rem);
+  --gap-group:   clamp(1rem, 2vw, 1.5rem);
+
+  --page-w:    1120px;
+  --narrow:    680px;
+  --measure:   58ch;
+
+  /* ── Motion ── */
+  --ease:      cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast:  120ms;
+  --dur-med:   300ms;
+  --dur-slow:  600ms;
+
+  /* ── Syntax (code blocks only) ── */
+  --syn-kw:    #00f0ff;
+  --syn-str:   #00ff88;
+  --syn-fn:    #ff2d78;
+  --syn-cm:    #4a5568;
+  --syn-var:   #f5c518;
+
+  /* ── Radius ── */
+  --radius:    6px;
+  --radius-lg: 12px;
+
+  /* ── Glow effects FAT Tech ── */
+  --glow-cyan: 0 0 20px rgba(0, 240, 255, 0.4);
+  --glow-pink: 0 0 20px rgba(255, 45, 120, 0.4);
+  --glow-soft: 0 0 40px rgba(0, 240, 255, 0.12);
+}
